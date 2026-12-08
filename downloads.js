@@ -1,0 +1,113 @@
+// The download buttons: <a data-download="language|editor|ide"> downloads that product's newest release.
+//
+// Where the files come from (set ONE of these when Althea is published):
+//   github  'YOUR-GITHUB-NAME': the newest release of github.com/YOUR-GITHUB-NAME/althea (the language
+//           and the editor) and of .../althea-studio (the IDE). Publishing a release there is all a new
+//           version needs: the buttons find it by itself.
+//   local   files beside this website, in its downloads folder (Althea-Language.zip, Althea-Editor.zip,
+//           AltheaStudioSetup.exe): for a website that hosts its own files, and for trying the buttons.
+const ALTHEA_DOWNLOADS = {
+  github: 'chendhanadithian-source',
+  local: 'downloads/',
+  products: {
+    language: { name: 'Althea language', repo: 'althea-downloads', file: /^Althea-Language-[\d.]+\.zip$/i, local: 'Althea-Language.zip', what: 'Windows · zip' },
+    editor: { name: 'Althea Editor', repo: 'althea-downloads', file: /^Althea-Editor-[\d.]+\.zip$/i, local: 'Althea-Editor.zip', what: 'Windows · zip · includes the language' },
+    // the IDE: coming soon (its line back here, and its buttons on the pages, when it is released)
+    // ide: { name: 'Althea IDE', repo: 'althea-studio', file: /^AltheaStudioSetup-[\d.]+\.exe$/i, local: 'AltheaStudioSetup.exe', what: 'Windows · installer' },
+  },
+};
+
+(() => {
+const config = ALTHEA_DOWNLOADS;
+const buttons = [...document.querySelectorAll('[data-download]')];
+if (!buttons.length) return;
+
+const size = (bytes) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+
+// the newest release of a repository, asked once a visit (GitHub allows 60 questions an hour per visitor)
+const releases = {};
+function latestRelease(repo) {
+  if (!releases[repo]) {
+    const key = `altheaRelease:${config.github}/${repo}`;
+    let kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
+    releases[repo] = kept ? Promise.resolve(kept)
+      : fetch(`https://api.github.com/repos/${config.github}/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((release) => {
+          if (!release) return null;
+          const slim = { tag: release.tag_name, page: release.html_url, assets: (release.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size })) };
+          try { sessionStorage.setItem(key, JSON.stringify(slim)); } catch (e) {}
+          return slim;
+        })
+        .catch(() => null);
+  }
+  return releases[repo];
+}
+
+// where a product's file is: { url, version, bytes } or null when it is not out yet
+async function locate(product) {
+  if (config.github) {
+    const release = await latestRelease(product.repo);
+    const asset = release && release.assets.find((a) => product.file.test(a.name));
+    return asset ? { url: asset.url, version: String(release.tag || '').replace(/^v/i, ''), bytes: asset.size } : null;
+  }
+  if (config.local) {
+    const url = config.local + product.local;
+    try {
+      const reply = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      if (!reply.ok) return null;
+      return { url, version: '', bytes: Number(reply.headers.get('content-length')) || 0 };
+    } catch (e) { return null; }
+  }
+  return null;
+}
+
+// a short note under the buttons: "Downloading…", or why there is nothing yet
+let note = null;
+function say(text) {
+  if (!note) {
+    note = document.createElement('div');
+    note.className = 'download-note';
+    document.body.appendChild(note);
+  }
+  note.textContent = text;
+  note.classList.add('show');
+  clearTimeout(say.timer);
+  say.timer = setTimeout(() => note.classList.remove('show'), 4200);
+}
+
+const found = {};
+for (const product of Object.keys(config.products)) found[product] = locate(config.products[product]);
+
+for (const button of buttons) {
+  const id = button.dataset.download;
+  const product = config.products[id];
+  if (!product) continue;
+  const meta = button.parentElement.querySelector(`.download-meta[data-for="${id}"]`);
+  button.classList.add('download-pending');
+  let ready = null;   // the file, once found (the click is decided at once: it cannot wait)
+  found[id].then((where) => {
+    ready = where;
+    button.classList.remove('download-pending');
+    if (where) {
+      button.href = where.url;
+      if (where.url.startsWith(config.local || '\0')) button.setAttribute('download', '');
+      button.classList.add('download-ready');
+      if (meta) meta.textContent = [product.what, where.version && `v${where.version}`, where.bytes && size(where.bytes)].filter(Boolean).join(' · ');
+    } else {
+      button.classList.add('download-soon');
+      if (meta) meta.textContent = `${product.what} · coming soon`;
+    }
+  });
+  button.addEventListener('click', (e) => {
+    if (!ready) {
+      e.preventDefault();
+      say(button.classList.contains('download-pending') ? 'One moment: finding the newest version…'
+        : `The ${product.name} download opens with Althea's first release.`);
+      return;
+    }
+    say(`Downloading the ${product.name}…`);
+  });
+}
+})();

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Althea — Write worlds in plain English</title>
+<meta name="description" content="Althea is a programming language you write in plain English, and a game engine and studio built for it.">
+<link rel="canonical" href="https://arctecnologies.com/">
+<!-- how a shared link looks (WhatsApp, X, LinkedIn, Discord ...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Althea">
+<meta property="og:title" content="Althea — Write worlds in plain English">
+<meta property="og:description" content="Althea is a programming language you write in plain English, and a game engine and studio built for it.">
+<meta property="og:url" content="https://arctecnologies.com/">
+<meta property="og:image" content="https://arctecnologies.com/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Althea — Write worlds in plain English">
+<meta name="twitter:description" content="Althea is a programming language you write in plain English, and a game engine and studio built for it.">
+<meta name="twitter:image" content="https://arctecnologies.com/assets/og/home.jpg">
+<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" type="image/svg+xml" href="brand/althea-mark-small.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="home" data-page="home">
+<div class="grain"></div>
+<div class="cursor-light" id="cursorLight"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress" id="progress"></div>
+<a class="product-mark" href="index.html" aria-label="Althea"><img src="brand/althea-mark.svg" alt=""></a>
+
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <svg viewBox="0 -8 240 230" aria-hidden="true">
+      <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cf0ff"/><stop offset=".5" stop-color="#3c8fff"/><stop offset="1" stop-color="#a35cff"/></linearGradient></defs>
+      <path class="stroke" d="M120 22 L212 206 L148 206 L120 150 L92 206 L28 206 Z" fill="none" stroke="url(#ig)" stroke-width="3" stroke-linejoin="round"/>
+      <image class="fill" href="brand/althea-mark.svg" x="0" y="-8" width="240" height="230"/>
+    </svg>
+    <div class="intro-word" id="introWord"></div>
+    <div class="intro-bar"><i></i></div>
+  </div>
+</div>
+
+<nav id="nav">
+  <a class="brand" href="index.html">
+    <img class="brand-mark" src="brand/althea-mark-small.svg" alt="">
+    ALTHEA
+  </a>
+  <a class="link here" href="index.html">Home</a>
+  <a class="link" href="language.html">The Language</a>
+  <a class="link" href="editor.html">The Editor</a>
+  <a class="link" href="ide.html">The IDE</a>
+  <a class="cta-small magnetic" href="#download">Download</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow"><b>1.0</b> A language, an engine and an IDE, made for each other</div>
+    <h1 id="heroTitle">
+      <span class="line"><span class="word">Write</span> <span class="word">worlds</span></span>
+      <span class="line"><span class="word gradient-text">in&nbsp;plain</span> <span class="word gradient-text">English.</span></span>
+    </h1>
+    <p class="hero-sub">One idea, three ways in. A programming language you read like a story, a studio that turns what you write into worlds with ray-traced light, and an IDE to write it in.</p>
+    <div class="choose">Choose where to begin</div>
+  </div>
+  <div class="portals">
+    <a class="portal lang" href="language.html">
+      <img class="portal-mark" src="brand/language-mark.svg" alt="">
+      <div class="label"><i></i>The Language</div>
+      <h2>Althea</h2>
+      <p>Code that reads like a sentence. Variables, functions, lists, classes, errors and threads, all in plain English, running at once or built into a native program, with an IDE of its own.</p>
+      <div class="preview"><div class="mini-code" id="miniCode"></div><div class="shine"></div></div>
+      <div class="go">Explore the language <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></div>
+    </a>
+    <a class="portal edit" href="editor.html">
+      <img class="portal-mark" src="brand/editor-mark.svg" alt="">
+      <div class="label"><i></i>The Editor</div>
+      <h2>Althea Studio</h2>
+      <p>A next-generation game editor and engine. Place a world, light it, wire it up, write its code and press Play, with DirectX 12, Vulkan and OpenGL underneath.</p>
+      <div class="preview"><img src="assets/shots/studio.jpg" alt="Althea Studio"><div class="shine"></div></div>
+      <div class="go">Explore the editor <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></div>
+    </a>
+    <a class="portal ide" href="ide.html">
+      <img class="portal-mark" src="brand/ide-mark.svg" alt="">
+      <div class="label"><i></i>The IDE <span class="soon-tag">Coming soon</span></div>
+      <h2>Althea IDE</h2>
+      <p>A desktop app made for writing Althea: an editor that knows the language, the compiler built in, and an AI that only speaks Althea.</p>
+      <div class="preview"><img src="assets/shots/ide.jpg" alt="The Althea IDE"><div class="shine"></div></div>
+      <div class="go">Take a first look <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></div>
+    </a>
+  </div>
+</header>
+
+<section class="downloads" id="download">
+  <div class="wrap">
+    <div class="kicker reveal">Download</div>
+    <h2 class="title split" data-split>Take Althea home.</h2>
+    <div class="download-cards">
+      <div class="download-card reveal" data-d="1">
+        <img src="brand/language-mark.svg" alt="">
+        <h3>The Language</h3>
+        <p>Althea: the compiler, the engine and the guide. Write programs, games and apps in plain English.</p>
+        <a class="btn btn-primary magnetic download-btn" data-download="language" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+        <div class="download-meta" data-for="language">Windows · zip</div>
+        <a class="guide-link" href="guides/Althea-Language-Guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>The full guide (PDF)</a>
+      </div>
+      <div class="download-card reveal" data-d="2">
+        <img src="brand/editor-mark.svg" alt="">
+        <h3>The Editor</h3>
+        <p>Althea Studio: build worlds and games visually, then press Play. Comes with the language.</p>
+        <a class="btn btn-primary magnetic download-btn" data-download="editor" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+        <div class="download-meta" data-for="editor">Windows · zip · includes the language</div>
+        <a class="guide-link" href="guides/Althea-Editor-Guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>The full guide (PDF)</a>
+      </div>
+      <div class="download-card reveal" data-d="3">
+        <img src="brand/ide-mark.svg" alt="">
+        <h3>The IDE</h3>
+        <p>Write Althea with colours, checks as you type, one-click Run and Althea AI beside you.</p>
+        <span class="btn soon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
+        <div class="download-meta">Windows · on its way</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="version">
+  <div class="wrap">
+    <div class="version-card reveal">
+      <div class="version-num"><span>v</span>1</div>
+      <div>
+        <div class="kicker">Althea version 1</div>
+        <h2>This is only the beginning.</h2>
+        <p>What you see here is Althea version 1. The language, the engine, the editor and the IDE will always keep improving: every release brings more of what you need to build what you imagine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Althea version 1 — and always improving. &nbsp;·&nbsp; © 2026 ARC Technologies</span>
+    <span><a href="language.html">The Language</a> &nbsp;·&nbsp; <a href="editor.html">The Editor</a> &nbsp;·&nbsp; <a href="ide.html">The IDE</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script src="downloads.js"></script>
+</body>
+</html>

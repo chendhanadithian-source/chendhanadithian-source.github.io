@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Althea Studio — a game editor for the next generation</title>
+<meta name="description" content="Althea Studio is a game editor and engine: DirectX 12 with ray tracing, Vulkan and OpenGL, virtual geometry, Jolt physics, blueprints, animation graphs and code written in place.">
+<link rel="canonical" href="https://arctecnologies.com/editor.html">
+<!-- how a shared link looks (WhatsApp, X, LinkedIn, Discord ...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Althea">
+<meta property="og:title" content="Althea Studio — a game editor for the next generation">
+<meta property="og:description" content="Althea Studio is a game editor and engine: DirectX 12 with ray tracing, Vulkan and OpenGL, virtual geometry, Jolt physics, blueprints, animation graphs and code written in place.">
+<meta property="og:url" content="https://arctecnologies.com/editor.html">
+<meta property="og:image" content="https://arctecnologies.com/assets/og/editor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Althea Studio — a game editor for the next generation">
+<meta name="twitter:description" content="Althea Studio is a game editor and engine: DirectX 12 with ray tracing, Vulkan and OpenGL, virtual geometry, Jolt physics, blueprints, animation graphs and code written in place.">
+<meta name="twitter:image" content="https://arctecnologies.com/assets/og/editor.jpg">
+<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" type="image/svg+xml" href="brand/editor-mark-small.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="editor">
+<div class="grain"></div>
+<div class="cursor-light" id="cursorLight"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress" id="progress"></div>
+<a class="product-mark" href="editor.html" aria-label="Althea"><img src="brand/editor-mark.svg" alt=""></a>
+
+<nav id="nav">
+  <a class="brand" href="index.html">
+    <img class="brand-mark" src="brand/editor-mark-small.svg" alt="">
+    ALTHEA
+  </a>
+  <a class="link" href="index.html">Home</a>
+  <a class="link" href="language.html">The Language</a>
+  <a class="link here" href="editor.html">The Editor</a>
+  <a class="link" href="ide.html">The IDE</a>
+  <a class="cta-small magnetic" href="#start">Download</a>
+</nav>
+
+<header class="hero page-hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow"><b>STUDIO</b> Althea Studio and engine</div>
+    <h1 id="heroTitle">
+      <span class="line"><span class="word">Build</span> <span class="word">worlds</span></span>
+      <span class="line"><span class="word gradient-text">that&nbsp;breathe.</span></span>
+    </h1>
+    <p class="hero-sub">A next-generation game editor on a ray-traced engine. Place a world, light it, wire it up, write its code, and press Play.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary magnetic download-btn" data-download="editor" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the editor</a>
+      <a class="btn btn-ghost magnetic" href="#studio">See the studio</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><i></i>SCROLL</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee" data-words="DirectX 12|Vulkan|OpenGL|Hardware ray tracing|Virtual geometry|Virtual shadow maps|Jolt Physics|Blueprints|Animation graphs|Material graphs|Sequencer|Multiplayer|Voice chat|Live co-editing"></div>
+</div>
+
+<section class="studio" id="studio">
+  <div class="wrap studio-head">
+    <div class="kicker reveal">Althea Studio</div>
+    <h2 class="title split" data-split>An editor for the next generation.</h2>
+    <p class="lead reveal" data-d="1">Place actors, sculpt terrain, wire up blueprints, key cutscenes and write the level's code, all without leaving the studio. Press Play and you're in your game.</p>
+  </div>
+  <div class="screen-wrap">
+    <div class="screen" id="screen">
+      <img src="assets/shots/studio.jpg" alt="Althea Studio, the level editor">
+      <img class="swap" data-swap="code" src="assets/shots/studio_code.jpg" alt="Writing a level's code inside Althea Studio">
+    </div>
+    <div class="glow-floor"></div>
+    <div class="callout" style="left:2%;top:20%"><i></i>Place Actors</div>
+    <div class="callout" style="right:2%;top:12%"><i></i>Outliner & Details</div>
+    <div class="callout" style="left:40%;top:-3%"><i></i>Play in one click</div>
+    <div class="callout" style="right:6%;bottom:16%"><i></i>Every window docks</div>
+  </div>
+  <div class="studio-tabs">
+    <button class="on" data-tab="">The level</button>
+    <button data-tab="code">Write code inside</button>
+  </div>
+</section>
+
+<section class="numbers">
+  <div class="wrap">
+    <div class="num-grid">
+      <div class="stat reveal"><b data-count="3">0</b><span>renderers: DirectX&nbsp;12, Vulkan, OpenGL</span></div>
+      <div class="stat reveal" data-d="1"><b data-count="99">0</b><span>bots in one match on an 8&nbsp;km island</span></div>
+      <div class="stat reveal" data-d="2"><b data-count="64">0</b><span>world cells streamed in one game</span></div>
+      <div class="stat reveal" data-d="3"><b data-count="1391">0</b><span>engine functions under your hands</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="engine" id="engine">
+  <div class="engine-sticky">
+    <div class="engine-head">
+      <div class="kicker">The engine</div>
+      <h2 class="title">Built for worlds that<br><span class="gradient-text">take your breath away.</span></h2>
+    </div>
+    <div class="rail" id="rail">
+      <article class="card">
+        <div class="tag">Rendering</div>
+        <h3>Three renderers. One look.</h3>
+        <p>DirectX 12 with hardware ray tracing, Vulkan and OpenGL, chosen for the card you have. Occlusion culling and impostors on all three.</p>
+        <div class="chips"><span>Ray tracing</span><span>Probe GI</span><span>Temporal AA</span><span>Volumetric fog</span></div>
+        <div class="art"><canvas data-art="rays"></canvas></div>
+      </article>
+      <article class="card">
+        <div class="tag">Geometry</div>
+        <h3>Millions of triangles.</h3>
+        <p>Virtual geometry streams each mesh's clusters from disk as you come near; tiny ones are rasterised in software. Virtual shadow maps and virtual textures keep it sharp.</p>
+        <div class="chips"><span>Virtual geometry</span><span>Virtual shadows</span><span>Virtual textures</span></div>
+        <div class="art"><canvas data-art="mesh"></canvas></div>
+      </article>
+      <article class="card img">
+        <div class="tag">Physics</div>
+        <h3>Things that fall, float and break.</h3>
+        <p>Jolt Physics for rigid bodies, plus soft bodies, cloth, liquids, vehicles, destruction and an ocean with breaking waves.</p>
+        <div class="art"><img src="assets/shots/wave.jpg" alt="A breaking ocean wave rendered in Althea" loading="lazy"></div>
+      </article>
+      <article class="card">
+        <div class="tag">Life</div>
+        <h3>Characters that feel alive.</h3>
+        <p>Animation graphs, inverse kinematics, blend shapes for faces, facial capture, crowds and AI that plans, patrols and fights.</p>
+        <div class="chips"><span>Anim graph</span><span>IK</span><span>Face shapes</span><span>Nav meshes</span></div>
+        <div class="art"><canvas data-art="wave"></canvas></div>
+      </article>
+      <article class="card img">
+        <div class="tag">Worlds</div>
+        <h3>Endless, streamed, procedural.</h3>
+        <p>World cells that stream as you travel, terrain you sculpt and erode, roads, rivers, cities and foliage that grow from rules.</p>
+        <div class="art"><img src="assets/shots/hills.jpg" alt="Sunlight through haze over hills, in Althea" loading="lazy"></div>
+      </article>
+      <article class="card">
+        <div class="tag">Together</div>
+        <h3>Play with everyone.</h3>
+        <p>Multiplayer with dedicated servers, voice chat, and editing a level together in the studio, live.</p>
+        <div class="chips"><span>Dedicated servers</span><span>Voice chat</span><span>Live co-editing</span></div>
+        <div class="art"><canvas data-art="net"></canvas></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <div class="wrap">
+    <div class="kicker reveal">Made with Althea</div>
+    <h2 class="title split" data-split>Real games. Real stories.</h2>
+  </div>
+  <div class="game bright">
+    <div class="bg" data-parallax style="background-image:url(assets/shots/sunset_sea.jpg)"></div>
+    <div class="info">
+      <div class="num reveal">01 — LIGHT ON WATER</div>
+      <h3 class="reveal" data-d="1">Golden hour.</h3>
+      <p class="reveal" data-d="2">The sun sinks into a physical sky and lays a path of gold across the open sea. The waves roll with the wind, the light glitters on every one of them, and whatever floats rides the same waves. Rendered live, in real time.</p>
+      <div class="facts reveal" data-d="3"><div><b>Live</b><span>rendered in real time</span></div><div><b>Wind</b><span>drives the waves</span></div><div><b>Buoyant</b><span>physics on the same sea</span></div></div>
+      <div class="thumbs reveal" data-d="4"><img src="assets/shots/sea_noon.jpg" alt="The open sea under a higher sun, in Althea" loading="lazy"><img src="assets/shots/wave.jpg" alt="A breaking wave in Althea" loading="lazy"><img src="assets/shots/hills.jpg" alt="Sunlight through haze over hills, in Althea" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="game">
+    <div class="bg" data-parallax style="background-image:url(assets/shots/seawall.jpg)"></div>
+    <div class="info">
+      <div class="num reveal">02 — OPEN WORLD STORY</div>
+      <h3 class="reveal" data-d="1">Saltmere</h3>
+      <p class="reveal" data-d="2">A sixty-minute story in a harbour town at night. Rain, fire, a refinery on the shore, and a father who didn't drown.</p>
+      <div class="facts reveal" data-d="3"><div><b>9</b><span>chapters</span></div><div><b>69</b><span>houses, built in Blender</span></div><div><b>60</b><span>minutes</span></div></div>
+    </div>
+  </div>
+  <div class="game">
+    <div class="bg" data-parallax style="background-image:url(assets/shots/kestrel_room.jpg)"></div>
+    <div class="info">
+      <div class="num reveal">03 — BATTLE ROYALE</div>
+      <h3 class="reveal" data-d="1">Kestrel</h3>
+      <p class="reveal" data-d="2">A hundred players drop from a plane onto an 8&nbsp;km island, loot the houses and fight to be the last one standing.</p>
+      <div class="facts reveal" data-d="3"><div><b>99</b><span>bots</span></div><div><b>8 km</b><span>island</span></div><div><b>64</b><span>streamed cells</span></div></div>
+    </div>
+  </div>
+  <div class="game">
+    <div class="bg" data-parallax style="background-image:url(assets/shots/shore.jpg)"></div>
+    <div class="info">
+      <div class="num reveal">04 — YOUR GAME</div>
+      <h3 class="reveal" data-d="1">Next.</h3>
+      <p class="reveal" data-d="2">Start with a sentence. Coin Dash, the game the guide builds, is about three hundred lines.</p>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="kicker reveal">Get started</div>
+    <h2 class="title split" data-split>Your first game is one sentence away.</h2>
+    <div class="steps">
+      <div class="step reveal" data-d="1"><div class="n">01</div><h3>Install Althea</h3><p style="color:var(--muted);margin-top:8px">Unzip the release and run the installer. A compiler for native builds comes with it.</p><code>install.ps1</code></div>
+      <div class="step reveal" data-d="2"><div class="n">02</div><h3>Run a game</h3><p style="color:var(--muted);margin-top:8px">Play Coin Dash, the game the guide builds step by step.</p><code>althea examples/coin_dash.alth</code></div>
+      <div class="step reveal" data-d="3"><div class="n">03</div><h3>Build your own</h3><p style="color:var(--muted);margin-top:8px">Open the studio, place a world, write its code, and press Play.</p><code>AltheaEditor.exe</code></div>
+    </div>
+    <div class="hero-actions" style="opacity:1;transform:none;margin-top:60px">
+      <div class="download-stack"><a class="btn btn-primary magnetic download-btn" data-download="editor" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the editor</a><div class="download-meta" data-for="editor">Windows · zip · includes the language</div></div>
+      <a class="btn btn-ghost magnetic guide-btn" href="guides/Althea-Editor-Guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Download the guide</a>
+      <a class="btn btn-ghost magnetic" href="language.html">Learn the language</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Althea version 1 — and always improving. &nbsp;·&nbsp; © 2026 ARC Technologies</span>
+    <span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="language.html">The Language</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script src="downloads.js"></script>
+</body>
+</html>

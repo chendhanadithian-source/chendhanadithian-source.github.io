@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Althea IDE — a home for every line you write</title>
+<meta name="description" content="The Althea IDE: a desktop app for the Althea language, with an editor that knows Althea, the compiler built in, and Althea AI.">
+<link rel="canonical" href="https://arctecnologies.com/ide.html">
+<!-- how a shared link looks (WhatsApp, X, LinkedIn, Discord ...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Althea">
+<meta property="og:title" content="The Althea IDE — a home for every line you write">
+<meta property="og:description" content="The Althea IDE: a desktop app for the Althea language, with an editor that knows Althea, the compiler built in, and Althea AI.">
+<meta property="og:url" content="https://arctecnologies.com/ide.html">
+<meta property="og:image" content="https://arctecnologies.com/assets/og/ide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Althea IDE — a home for every line you write">
+<meta name="twitter:description" content="The Althea IDE: a desktop app for the Althea language, with an editor that knows Althea, the compiler built in, and Althea AI.">
+<meta name="twitter:image" content="https://arctecnologies.com/assets/og/ide.jpg">
+<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" type="image/svg+xml" href="brand/ide-mark-small.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="ide">
+<div class="grain"></div>
+<div class="cursor-light" id="cursorLight"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress" id="progress"></div>
+<a class="product-mark" href="ide.html" aria-label="Althea"><img src="brand/ide-mark.svg" alt=""></a>
+
+<nav id="nav">
+  <a class="brand" href="index.html">
+    <img class="brand-mark" src="brand/ide-mark-small.svg" alt="">
+    ALTHEA
+  </a>
+  <a class="link" href="index.html">Home</a>
+  <a class="link" href="language.html">The Language</a>
+  <a class="link" href="editor.html">The Editor</a>
+  <a class="link here" href="ide.html">The IDE</a>
+  <a class="cta-small magnetic" href="#start">Download</a>
+</nav>
+
+<header class="hero page-hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow"><b>SOON</b> The Althea IDE is coming soon</div>
+    <h1 id="heroTitle">
+      <span class="line"><span class="word">Where</span> <span class="word">Althea</span></span>
+      <span class="line"><span class="word gradient-text">is&nbsp;written.</span></span>
+    </h1>
+    <p class="hero-sub">A desktop app made for the language: an editor that knows Althea, the compiler inside it, and an AI that only speaks Althea.</p>
+    <div class="typed-line mono"><span class="prompt">›</span><span id="heroTyped" data-lines="Run|Check|Build .exe|Build &amp; Run|Ask Althea AI"></span><span class="caret"></span></div>
+    <div class="hero-actions">
+      <span class="btn soon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
+      <a class="btn btn-ghost magnetic" href="#ide">Take a first look</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><i></i>SCROLL</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee" data-words="Monaco editor|Language server|Problems as you type|Run|Check|Build .exe|Build &amp; Run|Stop|Althea AI|Compiler-checked answers|Google sign-in|GitHub sign-in|One installer"></div>
+</div>
+
+<section class="ide" id="ide">
+  <div class="wrap studio-head">
+    <div class="kicker reveal">The Althea IDE</div>
+    <h2 class="title split" data-split>A home for every line you write.</h2>
+    <p class="lead reveal" data-d="1">The Althea IDE is a desktop app made for the language: open a folder, write in an editor that knows Althea, and run, check or build with one click. The compiler is inside it, and so is an AI that only speaks Althea.</p>
+  </div>
+  <div class="screen-wrap">
+    <div class="screen">
+      <img src="assets/shots/ide.jpg" alt="The Althea IDE: code, the Althea AI panel and the output">
+    </div>
+    <div class="glow-floor"></div>
+    <div class="callout" style="left:1%;top:10%"><i></i>Althea AI</div>
+    <div class="callout" style="left:34%;top:-3%"><i></i>Run · Check · Build .exe</div>
+    <div class="callout" style="right:3%;top:30%"><i></i>Colours and errors as you type</div>
+    <div class="callout" style="right:6%;bottom:6%"><i></i>Language server: ready</div>
+  </div>
+  <div class="features">
+    <div class="feature reveal" data-d="1"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>An editor that knows Althea</h3><p>Built on Monaco, the editor inside VS Code. Althea's words are coloured, and a language server marks mistakes as you type.</p></div>
+    <div class="feature reveal" data-d="2"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 4l14 8-14 8z"/></svg></div><h3>Run, check, build</h3><p>Run a program, check it without running it, or build a native .exe, from the toolbar. Output and problems appear below, and Stop ends a running program.</p></div>
+    <div class="feature reveal" data-d="3"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></div><h3>Althea AI</h3><p>Ask how to do something and get Althea back. It answers only about Althea, and every piece of code it gives is checked by the compiler before you see it.</p></div>
+    <div class="feature reveal" data-d="1"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><h3>Your projects, in tabs</h3><p>Open a folder and keep its files side by side in tabs, with an output panel and a problems list below.</p></div>
+    <div class="feature reveal" data-d="2"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>Sign in with Google or GitHub</h3><p>Your account follows you, and your session is kept safely by the system, never as plain text.</p></div>
+    <div class="feature reveal" data-d="3"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>One installer</h3><p>A single setup file for Windows installs the IDE with the compiler and everything it needs.</p></div>
+  </div>
+</section>
+
+
+<section class="ai-section" id="ai">
+  <div class="wrap ai-grid">
+    <div>
+      <div class="kicker reveal">Althea AI</div>
+      <h2 class="title split" data-split>An assistant that only speaks Althea.</h2>
+      <p class="lead reveal" data-d="1">Ask how to do something and the answer comes back in Althea. It reads Althea's own reference to answer, and every code block it writes goes through the Althea compiler before you see it. Ask about anything else and it says so, politely.</p>
+      <div class="ai-points reveal" data-d="2">
+        <div><b>Checked by the compiler</b><span>Code that would not compile is rewritten before it reaches you.</span></div>
+        <div><b>Knows your file</b><span>"Use the open file" lets it read what you're working on.</span></div>
+        <div><b>Into your code</b><span>Insert an answer at the cursor, replace the file, or copy it.</span></div>
+      </div>
+    </div>
+    <div class="chat reveal" data-d="2" id="chat">
+      <div class="chat-top"><span class="spark">✦</span> ALTHEA AI</div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-input"><span>Ask about Althea…</span><b>Send</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="kicker reveal">Coming soon</div>
+    <h2 class="title split" data-split>The IDE is on its way.</h2>
+    <div class="steps">
+      <div class="step reveal" data-d="1"><div class="n">01</div><h3>Install</h3><p style="color:var(--muted);margin-top:8px">One setup file installs the IDE with the compiler inside it.</p><code>AltheaStudioSetup.exe</code></div>
+      <div class="step reveal" data-d="2"><div class="n">02</div><h3>Sign in</h3><p style="color:var(--muted);margin-top:8px">With your Google or GitHub account.</p><code>Sign in with Google · GitHub</code></div>
+      <div class="step reveal" data-d="3"><div class="n">03</div><h3>Write and run</h3><p style="color:var(--muted);margin-top:8px">Open a folder, make a file, and press Run.</p><code>print "Hello from my IDE"</code></div>
+    </div>
+    <div class="hero-actions" style="opacity:1;transform:none;margin-top:60px">
+      <div class="download-stack"><span class="btn soon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span><div class="download-meta">Until then, write Althea in any text editor: the language download has everything to run and build it.</div></div>
+      <a class="btn btn-ghost magnetic" href="index.html#download">Get the language</a>
+      <a class="btn btn-ghost magnetic" href="language.html">Learn the language</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Althea version 1 — and always improving. &nbsp;·&nbsp; © 2026 ARC Technologies</span>
+    <span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="language.html">The Language</a> &nbsp;·&nbsp; <a href="editor.html">The Editor</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script src="downloads.js"></script>
+</body>
+</html>

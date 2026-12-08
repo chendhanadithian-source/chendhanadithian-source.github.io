@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Althea Language — code that reads like a sentence</title>
+<meta name="description" content="Althea is a programming language you write in plain English: it runs at once, or builds into a native program, on Windows, Linux, Android and iPhone.">
+<link rel="canonical" href="https://arctecnologies.com/language.html">
+<!-- how a shared link looks (WhatsApp, X, LinkedIn, Discord ...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Althea">
+<meta property="og:title" content="The Althea Language — code that reads like a sentence">
+<meta property="og:description" content="Althea is a programming language you write in plain English: it runs at once, or builds into a native program, on Windows, Linux, Android and iPhone.">
+<meta property="og:url" content="https://arctecnologies.com/language.html">
+<meta property="og:image" content="https://arctecnologies.com/assets/og/language.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Althea Language — code that reads like a sentence">
+<meta name="twitter:description" content="Althea is a programming language you write in plain English: it runs at once, or builds into a native program, on Windows, Linux, Android and iPhone.">
+<meta name="twitter:image" content="https://arctecnologies.com/assets/og/language.jpg">
+<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" type="image/svg+xml" href="brand/language-mark-small.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="language">
+<div class="grain"></div>
+<div class="cursor-light" id="cursorLight"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress" id="progress"></div>
+<a class="product-mark" href="language.html" aria-label="Althea"><img src="brand/language-mark.svg" alt=""></a>
+
+<nav id="nav">
+  <a class="brand" href="index.html">
+    <img class="brand-mark" src="brand/language-mark-small.svg" alt="">
+    ALTHEA
+  </a>
+  <a class="link" href="index.html">Home</a>
+  <a class="link here" href="language.html">The Language</a>
+  <a class="link" href="editor.html">The Editor</a>
+  <a class="link" href="ide.html">The IDE</a>
+  <a class="cta-small magnetic" href="#start">Download</a>
+</nav>
+
+<header class="hero page-hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow"><b>LANGUAGE</b> Althea 1.0</div>
+    <h1 id="heroTitle">
+      <span class="line"><span class="word">Code</span> <span class="word">that</span> <span class="word">reads</span></span>
+      <span class="line"><span class="word gradient-text">like&nbsp;a</span> <span class="word gradient-text">sentence.</span></span>
+    </h1>
+    <p class="hero-sub">No brackets to balance and no symbols to memorise. Althea programs say what they do, so anyone can read one.</p>
+    <div class="typed-line mono"><span class="prompt">›</span><span id="heroTyped" data-lines="create a list of texts called crew|add &quot;Mara&quot; to crew|repeat for each sailor in crew|print &quot;Welcome aboard, &quot; plus sailor"></span><span class="caret"></span></div>
+    <div class="hero-actions">
+      <a class="btn btn-primary magnetic download-btn" data-download="language" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Althea</a>
+      <a class="btn btn-ghost magnetic" href="#start">Start writing</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><i></i>SCROLL</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee" data-words="Variables|Functions|Lists and maps|Classes|Errors you can catch|Threads|Files|Networking|Databases|Web apps|Desktop apps|Phone apps|Native builds|Windows|Linux|Android|iPhone"></div>
+</div>
+
+<section class="language" id="language">
+  <div class="wrap">
+    <div class="kicker reveal">Read it once</div>
+    <h2 class="title split" data-split>Say what it does. It does it.</h2>
+    <p class="lead reveal" data-d="1">Every line is a sentence: create, set, repeat, call, give back. The engine runs it the moment it's written, or builds it into a native program.</p>
+    <div class="lang-grid">
+      <div class="points">
+        <div class="point reveal" data-d="1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+          <div><h3>Plain English, all the way down</h3><p>Variables, functions, lists, maps, classes, errors and threads, each written as words.</p></div>
+        </div>
+        <div class="point reveal" data-d="2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <div><h3>Runs now. Ships native.</h3><p>Run a program the moment it's written, or turn it into a native executable through C++. Both give the same answers: every test checks both.</p></div>
+        </div>
+        <div class="point reveal" data-d="3">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <div><h3>Far more than games</h3><p>Desktop apps, web apps and databases, phone apps, command-line tools and system services, in the same language.</p></div>
+        </div>
+      </div>
+      <div class="editor-card reveal" data-d="2" id="tiltCard">
+        <div class="editor">
+          <div class="editor-top"><i></i><i></i><i></i><span>welcome.alth</span><span class="run">▶ Run</span></div>
+          <div class="code" id="code"></div>
+          <div class="output"><div class="label">OUTPUT</div><div id="out"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ide-teaser">
+  <div class="wrap">
+    <a class="teaser reveal" href="ide.html">
+      <img src="assets/shots/ide.jpg" alt="The Althea IDE">
+      <div>
+        <div class="kicker">The Althea IDE · Coming soon</div>
+        <h3>Write it in a home made for it.</h3>
+        <p>An editor that knows Althea, the compiler built in, and an AI that only speaks Althea.</p>
+        <span class="go">Take a first look <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="statement" id="statement">
+  <div class="statement-sticky">
+    <p class="statement-text" id="statementText" data-hot="mean,|world|appears.">You don't learn a hundred symbols. You don't fight a compiler. You write what you mean, in the words you already know, and a world appears.</p>
+  </div>
+</section>
+
+<section class="numbers">
+  <div class="wrap">
+    <div class="num-grid">
+      <div class="stat reveal"><b data-count="1391">0</b><span>engine functions you call by name</span></div>
+      <div class="stat reveal" data-d="1"><b data-count="366">0</b><span>test programs, each run two ways</span></div>
+      <div class="stat reveal" data-d="2"><b data-count="2">0</b><span>ways to run: at once, or native</span></div>
+      <div class="stat reveal" data-d="3"><b data-count="4">0</b><span>systems: Windows, Linux, Android, iPhone (and macOS in preview)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="platforms">
+  <div class="wrap" style="text-align:center">
+    <div class="kicker reveal">Everywhere</div>
+    <h2 class="title split" data-split>Write once. Run on all of them.</h2>
+  </div>
+  <div class="orbit-zone">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="spinner">
+      <div class="planet" style="transform:translateY(-170px)"><div class="unspin"><div class="p"><svg viewBox="0 0 24 24" fill="#5fb0ff"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg></div><small>Windows</small></div></div>
+      <div class="planet" style="transform:translateY(170px)"><div class="unspin"><div class="p"><svg viewBox="0 0 24 24" fill="#a6e36f"><path d="M7 9a5 5 0 0 1 10 0v6H7zM9 6 7.5 3.5M15 6l1.5-2.5M5 10v5M19 10v5M9.5 17v3M14.5 17v3"/><circle cx="10" cy="8" r=".9" fill="#0a0c14"/><circle cx="14" cy="8" r=".9" fill="#0a0c14"/></svg></div><small>Android</small></div></div>
+      <div class="planet" style="transform:translate(147px,85px)"><div class="unspin"><div class="p preview-p"><svg viewBox="0 0 24 24" fill="#dfe4ee"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.5zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg></div><small>macOS <em class="soon">preview</em></small></div></div>
+    </div>
+    <div class="spinner slow">
+      <div class="planet" style="transform:translateX(-270px)"><div class="unspin"><div class="p"><svg viewBox="0 0 24 24" fill="#ffd166"><path d="M12 3c2 0 3 2 3 4.5 0 1.8 1.5 3 2.5 5 1.2 2.4.5 5-1.5 5.5H7.9c-2-.5-2.6-3.1-1.4-5.5 1-2 2.5-3.2 2.5-5C9 5 10 3 12 3z"/><circle cx="10.5" cy="8" r=".9" fill="#0a0c14"/><circle cx="13.5" cy="8" r=".9" fill="#0a0c14"/></svg></div><small>Linux</small></div></div>
+      <div class="planet" style="transform:translateX(270px)"><div class="unspin"><div class="p"><svg viewBox="0 0 24 24" fill="#e8ecf5"><rect x="7" y="2" width="10" height="20" rx="2.6"/><rect x="9.8" y="3.3" width="4.4" height="1.2" rx=".6" fill="#0a0c14"/></svg></div><small>iPhone</small></div></div>
+      <div class="planet" style="transform:translate(190px,-190px)"><div class="unspin"><div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="#7ce7ff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><small>Web apps</small></div></div>
+      <div class="planet" style="transform:translate(-190px,190px)"><div class="unspin"><div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="#c4a7ff" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><small>Desktop apps</small></div></div>
+    </div>
+    <div class="core"><img src="brand/language-icon.svg" alt="Althea, the language"></div>
+  </div>
+  <p class="orbit-note reveal">The same Althea file runs on each of them. <b>macOS is in preview:</b> programs build and run on Macs with Apple chips; the editor, the IDE and voice capture come next.</p>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="kicker reveal">Get started</div>
+    <h2 class="title split" data-split>Your first program is one sentence.</h2>
+    <div class="steps">
+      <div class="step reveal" data-d="1"><div class="n">01</div><h3>Install Althea</h3><p style="color:var(--muted);margin-top:8px">Unzip the release and run the installer. A compiler for native builds comes with it.</p><code>install.ps1</code></div>
+      <div class="step reveal" data-d="2"><div class="n">02</div><h3>Write a sentence</h3><p style="color:var(--muted);margin-top:8px">Save one line in a file and run it.</p><code>print "Hello, world"</code></div>
+      <div class="step reveal" data-d="3"><div class="n">03</div><h3>Build it native</h3><p style="color:var(--muted);margin-top:8px">The same program, as a native .exe.</p><code>althea build hello.alth</code></div>
+    </div>
+    <div class="hero-actions" style="opacity:1;transform:none;margin-top:60px">
+      <div class="download-stack"><a class="btn btn-primary magnetic download-btn" data-download="language" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Althea</a><div class="download-meta" data-for="language">Windows · zip</div></div>
+      <a class="btn btn-ghost magnetic guide-btn" href="guides/Althea-Language-Guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Download the guide</a>
+      <a class="btn btn-ghost magnetic" href="editor.html">Now meet the editor</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Althea version 1 — and always improving. &nbsp;·&nbsp; © 2026 ARC Technologies &nbsp;·&nbsp; Free under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a></span>
+    <span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="editor.html">The Editor</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script src="downloads.js"></script>
+</body>
+</html>
