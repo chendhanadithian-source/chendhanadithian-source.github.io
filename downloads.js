@@ -14,6 +14,8 @@ const ALTHEA_DOWNLOADS = {
     editor: { name: 'Althea Editor', repo: 'althea-downloads', file: /^Althea-Editor-[\d.]+\.zip$/i, local: 'Althea-Editor.zip', what: 'Windows · zip · includes the language' },
     'language-linux': { name: 'Althea language for Linux', repo: 'althea-downloads', file: /^Althea-Language-[\d.]+-linux-x64\.tar\.gz$/i, local: 'Althea-Language-linux-x64.tar.gz', what: 'Linux · x86-64 · tar.gz' },
     'language-mac': { name: 'Althea language for Mac', repo: 'althea-downloads', file: /^Althea-Language-[\d.]+-mac-arm64\.tar\.gz$/i, local: 'Althea-Language-mac-arm64.tar.gz', what: 'Mac · Apple Silicon · preview' },
+    'editor-linux': { name: 'Althea Editor for Linux', repo: 'althea-downloads', file: /^Althea-Editor-[\d.]+-linux-x64\.tar\.gz$/i, local: 'Althea-Editor-linux-x64.tar.gz', what: 'Linux · x86-64 · includes the language' },
+    'editor-mac': { name: 'Althea Editor for Mac', repo: 'althea-downloads', file: /^Althea-Editor-[\d.]+-mac-arm64\.tar\.gz$/i, local: 'Althea-Editor-mac-arm64.tar.gz', what: 'Mac · Apple Silicon · preview · includes the language' },
     // the IDE: coming soon (its line back here, and its buttons on the pages, when it is released)
     // ide: { name: 'Althea IDE', repo: 'althea-studio', file: /^AltheaStudioSetup-[\d.]+\.exe$/i, local: 'AltheaStudioSetup.exe', what: 'Windows · installer' },
   },
@@ -29,11 +31,12 @@ const ua = navigator.userAgent || '';
 const os = /iPhone|iPad|iPod|Android/.test(ua) ? '' : /Macintosh|Mac OS X/.test(ua) ? 'mac' : /Linux|X11; (Ubuntu|Fedora)/.test(ua) ? 'linux' : 'windows';
 const osName = { mac: 'Mac', linux: 'Linux', windows: 'Windows' };
 for (const button of buttons) {
-  if (button.closest('.os-row')) { if (button.dataset.download === `language-${os}` || (os === 'windows' && button.dataset.download === 'language')) button.classList.add('os-match'); continue; }
-  if (button.dataset.download !== 'language' || (os !== 'mac' && os !== 'linux')) continue;
-  const meta = button.parentElement.querySelector('.download-meta[data-for="language"]');
-  button.dataset.download = `language-${os}`;
-  if (meta) meta.dataset.for = `language-${os}`;
+  const base = button.dataset.download.replace(/-(linux|mac)$/, '');
+  if (button.closest('.os-row')) { if (button.dataset.download === `${base}-${os}` || (os === 'windows' && button.dataset.download === base)) button.classList.add('os-match'); continue; }
+  if ((base !== 'language' && base !== 'editor') || button.dataset.download !== base || (os !== 'mac' && os !== 'linux')) continue;
+  const meta = button.parentElement.querySelector(`.download-meta[data-for="${base}"]`);
+  button.dataset.download = `${base}-${os}`;
+  if (meta) meta.dataset.for = `${base}-${os}`;
   const label = [...button.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
   if (label) label.textContent = `${label.textContent.trim()} for ${osName[os]}`;
 }
