@@ -456,6 +456,12 @@ body[data-page="ide"] .product-mark img { filter: drop-shadow(0 10px 28px rgba(2
 .download-card .download-meta { min-height: 2.9em; }
 .download-meta { font-size: 13px; color: var(--muted); letter-spacing: .02em; margin-top: 4px; }
 .download-stack { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+/* the language for each system: Windows, Linux, Mac (downloads.js marks the visitor's own) */
+.os-row { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.os-btn { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #dfe6ff; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); transition: background .25s, border-color .25s, transform .3s var(--ease); }
+.os-btn:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); }
+.os-btn.os-match { border-color: rgba(139,92,255,.8); background: rgba(139,92,255,.18); color: #fff; }
+.os-btn.download-soon { opacity: .55; }
 .download-btn svg { width: 18px; height: 18px; }
 .download-btn.download-pending { opacity: .75; }
 .download-btn.download-soon { filter: saturate(.55); }

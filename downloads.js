@@ -12,6 +12,8 @@ const ALTHEA_DOWNLOADS = {
   products: {
     language: { name: 'Althea language', repo: 'althea-downloads', file: /^Althea-Language-[\d.]+\.zip$/i, local: 'Althea-Language.zip', what: 'Windows · zip' },
     editor: { name: 'Althea Editor', repo: 'althea-downloads', file: /^Althea-Editor-[\d.]+\.zip$/i, local: 'Althea-Editor.zip', what: 'Windows · zip · includes the language' },
+    'language-linux': { name: 'Althea language for Linux', repo: 'althea-downloads', file: /^Althea-Language-[\d.]+-linux-x64\.tar\.gz$/i, local: 'Althea-Language-linux-x64.tar.gz', what: 'Linux · x86-64 · tar.gz' },
+    'language-mac': { name: 'Althea language for Mac', repo: 'althea-downloads', file: /^Althea-Language-[\d.]+-mac-arm64\.tar\.gz$/i, local: 'Althea-Language-mac-arm64.tar.gz', what: 'Mac · Apple Silicon · preview' },
     // the IDE: coming soon (its line back here, and its buttons on the pages, when it is released)
     // ide: { name: 'Althea IDE', repo: 'althea-studio', file: /^AltheaStudioSetup-[\d.]+\.exe$/i, local: 'AltheaStudioSetup.exe', what: 'Windows · installer' },
   },
@@ -21,6 +23,20 @@ const ALTHEA_DOWNLOADS = {
 const config = ALTHEA_DOWNLOADS;
 const buttons = [...document.querySelectorAll('[data-download]')];
 if (!buttons.length) return;
+
+// the visitor's system: a language button outside the Windows/Linux/Mac row gives that system's download
+const ua = navigator.userAgent || '';
+const os = /iPhone|iPad|iPod|Android/.test(ua) ? '' : /Macintosh|Mac OS X/.test(ua) ? 'mac' : /Linux|X11; (Ubuntu|Fedora)/.test(ua) ? 'linux' : 'windows';
+const osName = { mac: 'Mac', linux: 'Linux', windows: 'Windows' };
+for (const button of buttons) {
+  if (button.closest('.os-row')) { if (button.dataset.download === `language-${os}` || (os === 'windows' && button.dataset.download === 'language')) button.classList.add('os-match'); continue; }
+  if (button.dataset.download !== 'language' || (os !== 'mac' && os !== 'linux')) continue;
+  const meta = button.parentElement.querySelector('.download-meta[data-for="language"]');
+  button.dataset.download = `language-${os}`;
+  if (meta) meta.dataset.for = `language-${os}`;
+  const label = [...button.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
+  if (label) label.textContent = `${label.textContent.trim()} for ${osName[os]}`;
+}
 
 const size = (bytes) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
 
