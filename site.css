@@ -462,6 +462,9 @@ body[data-page="ide"] .product-mark img { filter: drop-shadow(0 10px 28px rgba(2
 .os-btn:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); }
 .os-btn.os-match { border-color: rgba(139,92,255,.8); background: rgba(139,92,255,.18); color: #fff; }
 .os-btn.download-soon { opacity: .55; }
+.hero-os { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; position: relative; z-index: 2; }
+.hero-os > span { font-size: 14px; color: var(--muted); }
+.hero-os .os-btn { font-size: 14px; padding: 8px 18px; }
 .download-btn svg { width: 18px; height: 18px; }
 .download-btn.download-pending { opacity: .75; }
 .download-btn.download-soon { filter: saturate(.55); }
@@ -479,3 +482,5 @@ body[data-page="ide"] .product-mark img { filter: drop-shadow(0 10px 28px rgba(2
 .soon-pill svg { width: 18px; height: 18px; }
 .download-card .soon-pill { align-self: flex-start; margin-top: 6px; }
 .soon-tag { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #ffd59a; border: 1px solid rgba(255,190,90,.5); background: rgba(255,170,60,.1); }
+/* the language page: its hero has the Windows/Linux/Mac row where the scroll hint sits */
+body[data-page="language"] .scroll-cue { display: none; }
