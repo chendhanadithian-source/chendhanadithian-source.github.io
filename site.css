@@ -484,3 +484,12 @@ body[data-page="ide"] .product-mark img { filter: drop-shadow(0 10px 28px rgba(2
 .soon-tag { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #ffd59a; border: 1px solid rgba(255,190,90,.5); background: rgba(255,170,60,.1); }
 /* the language page: its hero has the Windows/Linux/Mac row where the scroll hint sits */
 body[data-page="language"] .scroll-cue, body[data-page="editor"] .scroll-cue { display: none; }
+
+/* ---- YouTube channel (home) ---- */
+.youtube { padding: 40px 0 0; }
+.youtube-card { display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 1080px; margin: 0 auto; padding: 40px 44px; border-radius: 28px;
+  background: linear-gradient(120deg, rgba(255,60,80,.10), rgba(139,92,255,.08) 60%), var(--panel); border: 1px solid rgba(255,120,140,.22); }
+.youtube-card h2 { font-size: clamp(30px, 3.4vw, 46px); margin-top: 12px; }
+.youtube-card p { color: var(--muted); font-size: 17px; margin-top: 12px; max-width: 560px; }
+.youtube-links { display: flex; flex-direction: column; gap: 12px; flex: none; }
+@media (max-width: 760px) { .youtube-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 30px; } }
