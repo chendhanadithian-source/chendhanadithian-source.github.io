@@ -43,19 +43,22 @@ for (const button of buttons) {
 
 const size = (bytes) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
 
-// the newest release of a repository, asked once a visit (GitHub allows 60 questions an hour per visitor)
+// the repository's published releases, newest first, asked once a visit (GitHub allows 60 questions
+// an hour per visitor); a system whose file the newest release lacks gets the newest release that has
+// one (a release can come out for Windows before its Linux and Mac builds are ready)
 const releases = {};
-function latestRelease(repo) {
+function publishedReleases(repo) {
   if (!releases[repo]) {
-    const key = `altheaRelease:${config.github}/${repo}`;
+    const key = `altheaReleases:${config.github}/${repo}`;
     let kept = null;
     try { kept = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
     releases[repo] = kept ? Promise.resolve(kept)
-      : fetch(`https://api.github.com/repos/${config.github}/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+      : fetch(`https://api.github.com/repos/${config.github}/${repo}/releases?per_page=10`, { headers: { Accept: 'application/vnd.github+json' } })
         .then((r) => (r.ok ? r.json() : null))
-        .then((release) => {
-          if (!release) return null;
-          const slim = { tag: release.tag_name, page: release.html_url, assets: (release.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size })) };
+        .then((list) => {
+          if (!Array.isArray(list)) return null;
+          const slim = list.filter((r) => !r.draft && !r.prerelease)
+            .map((r) => ({ tag: r.tag_name, page: r.html_url, assets: (r.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size })) }));
           try { sessionStorage.setItem(key, JSON.stringify(slim)); } catch (e) {}
           return slim;
         })
@@ -67,9 +70,12 @@ function latestRelease(repo) {
 // where a product's file is: { url, version, bytes } or null when it is not out yet
 async function locate(product) {
   if (config.github) {
-    const release = await latestRelease(product.repo);
-    const asset = release && release.assets.find((a) => product.file.test(a.name));
-    return asset ? { url: asset.url, version: String(release.tag || '').replace(/^v/i, ''), bytes: asset.size } : null;
+    const list = (await publishedReleases(product.repo)) || [];
+    for (const release of list) {
+      const asset = release.assets.find((a) => product.file.test(a.name));
+      if (asset) return { url: asset.url, version: String(release.tag || '').replace(/^v/i, ''), bytes: asset.size };
+    }
+    return null;
   }
   if (config.local) {
     const url = config.local + product.local;
