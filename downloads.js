@@ -67,11 +67,13 @@ function publishedReleases(repo) {
   return releases[repo];
 }
 
-// where a product's file is: { url, version, bytes } or null when it is not out yet
-async function locate(product) {
+// where a product's file is: { url, version, bytes } or null when it is not out yet. A button with
+// data-version="2" takes only Althea 2's releases (none for its system yet: "coming soon")
+async function locate(product, major) {
   if (config.github) {
     const list = (await publishedReleases(product.repo)) || [];
     for (const release of list) {
+      if (major && !new RegExp(`^v?${major}\\.`, 'i').test(release.tag || '')) continue;
       const asset = release.assets.find((a) => product.file.test(a.name));
       if (asset) return { url: asset.url, version: String(release.tag || '').replace(/^v/i, ''), bytes: asset.size };
     }
@@ -102,8 +104,8 @@ function say(text) {
   say.timer = setTimeout(() => note.classList.remove('show'), 4200);
 }
 
-const found = {};
-for (const product of Object.keys(config.products)) found[product] = locate(config.products[product]);
+const asked = {};
+const find = (id, major) => asked[`${id}@${major}`] || (asked[`${id}@${major}`] = locate(config.products[id], major));
 
 for (const button of buttons) {
   const id = button.dataset.download;
@@ -111,8 +113,10 @@ for (const button of buttons) {
   if (!product) continue;
   const meta = button.parentElement.querySelector(`.download-meta[data-for="${id}"]`);
   button.classList.add('download-pending');
+  const major = button.dataset.version || '';
+  const system = id.endsWith('-mac') ? 'Mac' : id.endsWith('-linux') ? 'Linux' : 'Windows';
   let ready = null;   // the file, once found (the click is decided at once: it cannot wait)
-  found[id].then((where) => {
+  find(id, major).then((where) => {
     ready = where;
     button.classList.remove('download-pending');
     if (where) {
@@ -122,6 +126,8 @@ for (const button of buttons) {
       if (meta) meta.textContent = [product.what, where.version && `v${where.version}`, where.bytes && size(where.bytes)].filter(Boolean).join(' · ');
     } else {
       button.classList.add('download-soon');
+      const label = [...button.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (label) label.textContent = button.closest('.os-row') ? `${label.textContent.trim()}: coming soon` : `Coming soon for ${system}`;
       if (meta) meta.textContent = `${product.what} · coming soon`;
     }
   });
@@ -129,7 +135,7 @@ for (const button of buttons) {
     if (!ready) {
       e.preventDefault();
       say(button.classList.contains('download-pending') ? 'One moment: finding the newest version…'
-        : `The ${product.name} download opens with Althea's first release.`);
+        : major ? `Althea ${major} for ${system} is coming soon.` : `The ${product.name} download is coming soon.`);
       return;
     }
     say(`Downloading the ${product.name}…`);

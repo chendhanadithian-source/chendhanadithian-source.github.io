@@ -494,14 +494,16 @@ body[data-page="language"] .scroll-cue, body[data-page="editor"] .scroll-cue { d
 .youtube-links { display: flex; flex-direction: column; gap: 12px; flex: none; }
 @media (max-width: 760px) { .youtube-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 30px; } }
 
-/* Althea 2.0 announcement on the home page, and the previous version's downloads */
+/* Althea 2.0 announcement on the home page, and the heading over each version's downloads */
 .announce { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin: 0 auto 18px; padding: 8px 16px 8px 8px; border-radius: 999px;
   font-size: 14px; font-weight: 600; color: #eef1ff; background: rgba(124, 92, 255, .14); border: 1px solid rgba(160, 140, 255, .35);
   transition: background .25s, transform .3s var(--ease); }
 .announce:hover { background: rgba(124, 92, 255, .24); transform: translateY(-1px); }
 .announce-tag { font-size: 11px; letter-spacing: .12em; padding: 4px 9px; border-radius: 999px; color: #0b0d18; background: linear-gradient(90deg, #7dd3fc, #c4b5fd); }
-.previous-version { margin-top: 40px; padding: 26px 28px; border-radius: 18px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03); }
-.previous-version h3 { font-size: 20px; }
-.previous-version p { color: var(--muted); margin: 6px 0 14px; }
-.previous-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; margin-bottom: 10px; }
-.previous-grid b { display: block; margin-bottom: 8px; font-size: 15px; }
+.version-head { margin-top: 56px; text-align: left; }
+.version-head h3 { font-size: 30px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.version-head p { color: var(--muted); margin: 8px 0 0; }
+.version-head p b { color: #ffd59a; font-weight: 600; }
+.version-head + .download-cards { margin-top: 22px; }
+.version-tag { font-size: 12px; letter-spacing: .08em; padding: 5px 11px; border-radius: 999px; color: #0b0d18; background: linear-gradient(90deg, #7dd3fc, #c4b5fd); }
+.version-tag.old { color: #cdd5f0; background: rgba(255,255,255,.1); }

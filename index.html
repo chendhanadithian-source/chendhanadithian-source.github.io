@@ -103,24 +103,27 @@
   <div class="wrap">
     <div class="kicker reveal">Download</div>
     <h2 class="title split" data-split>Take Althea home.</h2>
-    <p class="reveal" style="color:var(--muted);margin:10px 0 0">Althea 2.0 is out for Windows and Linux. Macs have Althea 1.0 for now; their 2.0 follows.</p>
+    <div class="version-head reveal" id="althea-2">
+      <h3>Althea 2 <span class="version-tag">Newest</span></h3>
+      <p>For Windows and Linux. <b>Mac: coming soon.</b></p>
+    </div>
     <div class="download-cards">
       <div class="download-card reveal" data-d="1">
         <img src="brand/language-mark.svg" alt="">
         <h3>The Language</h3>
         <p>Althea: the compiler, the engine and the guide. Write programs, games and apps in plain English.</p>
-        <a class="btn btn-primary magnetic download-btn" data-download="language" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+        <a class="btn btn-primary magnetic download-btn" data-download="language" data-version="2" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
         <div class="download-meta" data-for="language">Windows · zip</div>
-        <div class="os-row" aria-label="Choose your system"><a class="os-btn" data-download="language" href="#download" title="Windows 10 or 11, 64-bit">Windows</a><a class="os-btn" data-download="language-linux" href="#download" title="Linux x86-64: Ubuntu 22.04 or newer and others">Linux</a><a class="os-btn" data-download="language-mac" href="#download" title="Mac with Apple Silicon (M1 or newer), macOS 12+: preview. Althea 1.0 for now: 2.0 is out for Windows and Linux">Mac</a></div>
+        <div class="os-row" aria-label="Choose your system"><a class="os-btn" data-download="language" data-version="2" href="#download" title="Windows 10 or 11, 64-bit">Windows</a><a class="os-btn" data-download="language-linux" data-version="2" href="#download" title="Linux x86-64: Ubuntu 22.04 or newer and others">Linux</a><a class="os-btn" data-download="language-mac" data-version="2" href="#download" title="Mac with Apple Silicon (M1 or newer), macOS 12 or newer: preview">Mac</a></div>
         <a class="guide-link" href="guides/Althea-Language-Guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>The full guide (PDF)</a>
       </div>
       <div class="download-card reveal" data-d="2">
         <img src="brand/editor-mark.svg" alt="">
         <h3>The Editor</h3>
         <p>Althea Studio: build worlds and games visually, then press Play. Comes with the language.</p>
-        <a class="btn btn-primary magnetic download-btn" data-download="editor" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+        <a class="btn btn-primary magnetic download-btn" data-download="editor" data-version="2" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
         <div class="download-meta" data-for="editor">Windows · zip · includes the language</div>
-        <div class="os-row" aria-label="Choose your system"><a class="os-btn" data-download="editor" href="#download" title="Windows 10 or 11, 64-bit">Windows</a><a class="os-btn" data-download="editor-linux" href="#download" title="Linux x86-64: Ubuntu 22.04 or newer and others">Linux</a><a class="os-btn" data-download="editor-mac" href="#download" title="Mac with Apple Silicon (M1 or newer), macOS 12+: preview. Althea 1.0 for now: 2.0 is out for Windows and Linux">Mac</a></div>
+        <div class="os-row" aria-label="Choose your system"><a class="os-btn" data-download="editor" data-version="2" href="#download" title="Windows 10 or 11, 64-bit">Windows</a><a class="os-btn" data-download="editor-linux" data-version="2" href="#download" title="Linux x86-64: Ubuntu 22.04 or newer and others">Linux</a><a class="os-btn" data-download="editor-mac" data-version="2" href="#download" title="Mac with Apple Silicon (M1 or newer), macOS 12 or newer: preview">Mac</a></div>
         <a class="guide-link" href="guides/Althea-Editor-Guide.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>The full guide (PDF)</a>
       </div>
       <div class="download-card reveal" data-d="3">
@@ -131,14 +134,36 @@
         <div class="download-meta">Windows · on its way</div>
       </div>
     </div>
-    <div class="previous-version reveal">
-      <h3>Previous version: Althea 1.0.0</h3>
-      <p>Still here for anyone who needs it (programs written for 1.0 run on 1.0, or move to 2.0 with <code>althea words</code>).</p>
-      <div class="previous-grid">
-        <div><b>The Language 1.0.0</b><div class="os-row"><a class="os-btn" href="https://github.com/chendhanadithian-source/althea-downloads/releases/download/v1.0.0/Althea-Language-1.0.0.zip" title="Windows 10 or 11, 64-bit · zip">Windows</a><a class="os-btn" href="https://github.com/chendhanadithian-source/althea-downloads/releases/download/v1.0.0/Althea-Language-1.0.0-linux-x64.tar.gz" title="Linux x86-64 · tar.gz">Linux</a><a class="os-btn" href="https://github.com/chendhanadithian-source/althea-downloads/releases/download/v1.0.0/Althea-Language-1.0.0-mac-arm64.tar.gz" title="Mac with Apple Silicon · preview">Mac</a></div></div>
-        <div><b>The Editor 1.0.0</b><div class="os-row"><a class="os-btn" href="https://github.com/chendhanadithian-source/althea-downloads/releases/download/v1.0.0/Althea-Editor-1.0.0.zip" title="Windows 10 or 11, 64-bit · zip · includes the language">Windows</a><a class="os-btn" href="https://github.com/chendhanadithian-source/althea-downloads/releases/download/v1.0.0/Althea-Editor-1.0.0-linux-x64.tar.gz" title="Linux x86-64 · tar.gz · includes the language">Linux</a><a class="os-btn" href="https://github.com/chendhanadithian-source/althea-downloads/releases/download/v1.0.0/Althea-Editor-1.0.0-mac-arm64.tar.gz" title="Mac with Apple Silicon · preview · includes the language">Mac</a></div></div>
+    <div class="version-head reveal" id="althea-1">
+      <h3>Althea 1 <span class="version-tag old">Previous version</span></h3>
+      <p>For Windows, Linux and Mac. Text is written in quote marks here; <code>althea words</code> in Althea 2 moves a program over.</p>
+    </div>
+    <div class="download-cards">
+      <div class="download-card reveal" data-d="1">
+        <img src="brand/language-mark.svg" alt="">
+        <h3>The Language</h3>
+        <p>Althea: the compiler, the engine and the guide. Write programs, games and apps in plain English.</p>
+        <a class="btn btn-primary magnetic download-btn" data-download="language" data-version="1" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+        <div class="download-meta" data-for="language">Windows · zip</div>
+        <div class="os-row" aria-label="Choose your system"><a class="os-btn" data-download="language" data-version="1" href="#download" title="Windows 10 or 11, 64-bit">Windows</a><a class="os-btn" data-download="language-linux" data-version="1" href="#download" title="Linux x86-64: Ubuntu 22.04 or newer and others">Linux</a><a class="os-btn" data-download="language-mac" data-version="1" href="#download" title="Mac with Apple Silicon (M1 or newer), macOS 12 or newer: preview">Mac</a></div>
+        <a class="guide-link" href="guides/Althea-Language-Guide-1.0.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>The 1.0 guide (PDF)</a>
       </div>
-      <a class="guide-link" href="https://github.com/chendhanadithian-source/althea-downloads/releases/tag/v1.0.0">All of 1.0.0 on GitHub</a>
+      <div class="download-card reveal" data-d="2">
+        <img src="brand/editor-mark.svg" alt="">
+        <h3>The Editor</h3>
+        <p>Althea Studio: build worlds and games visually, then press Play. Comes with the language.</p>
+        <a class="btn btn-primary magnetic download-btn" data-download="editor" data-version="1" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+        <div class="download-meta" data-for="editor">Windows · zip · includes the language</div>
+        <div class="os-row" aria-label="Choose your system"><a class="os-btn" data-download="editor" data-version="1" href="#download" title="Windows 10 or 11, 64-bit">Windows</a><a class="os-btn" data-download="editor-linux" data-version="1" href="#download" title="Linux x86-64: Ubuntu 22.04 or newer and others">Linux</a><a class="os-btn" data-download="editor-mac" data-version="1" href="#download" title="Mac with Apple Silicon (M1 or newer), macOS 12 or newer: preview">Mac</a></div>
+        <a class="guide-link" href="guides/Althea-Editor-Guide-1.0.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>The 1.0 guide (PDF)</a>
+      </div>
+      <div class="download-card reveal" data-d="3">
+        <img src="brand/ide-mark.svg" alt="">
+        <h3>The IDE</h3>
+        <p>Write Althea with colours, checks as you type, one-click Run and Althea AI beside you.</p>
+        <span class="btn soon-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Not in version 1</span>
+        <div class="download-meta">The IDE is on its way</div>
+      </div>
     </div>
   </div>
 </section>
