@@ -508,3 +508,15 @@ body[data-page="language"] .scroll-cue, body[data-page="editor"] .scroll-cue { d
 .version-head + .download-cards { margin-top: 22px; }
 .version-tag { font-size: 12px; letter-spacing: .08em; padding: 5px 11px; border-radius: 999px; color: #0b0d18; background: linear-gradient(90deg, #7dd3fc, #c4b5fd); }
 .version-tag.old { color: #cdd5f0; background: rgba(255,255,255,.1); }
+.version-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.download-card p b { color: #ffd59a; font-weight: 600; }
+.download-cards.two { grid-template-columns: 1fr 1fr; max-width: 900px; margin: 64px auto 0; text-align: left; scroll-margin-top: 120px; }
+@media (max-width: 900px) { .download-cards.two { grid-template-columns: 1fr; } }
+/* the language and editor pages' opening: as tall as what is in it, clear of the menu above it */
+body[data-page="language"] .page-hero, body[data-page="editor"] .page-hero, body[data-page="ide"] .page-hero { height: auto; min-height: max(620px, 88vh); padding: 112px 0 56px; }
+body[data-page="language"] .page-hero .hero-content, body[data-page="editor"] .page-hero .hero-content, body[data-page="ide"] .page-hero .hero-content { padding-top: 0; }
+body[data-page="language"] .page-hero h1, body[data-page="editor"] .page-hero h1, body[data-page="ide"] .page-hero h1 { font-size: clamp(44px, min(8.6vw, 13.5vh), 140px); }
+body[data-page="language"] .page-hero .eyebrow, body[data-page="editor"] .page-hero .eyebrow, body[data-page="ide"] .page-hero .eyebrow { margin-bottom: 18px; }
+.hero-os .os-row { justify-content: center; }
+nav { width: max-content; max-width: 96vw; }   /* (its own width: never squeezed by being centred) */
+nav .brand { flex-shrink: 0; }
