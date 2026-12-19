@@ -520,3 +520,8 @@ body[data-page="language"] .page-hero .eyebrow, body[data-page="editor"] .page-h
 .hero-os .os-row { justify-content: center; }
 nav { width: max-content; max-width: 96vw; }   /* (its own width: never squeezed by being centred) */
 nav .brand { flex-shrink: 0; }
+.hero-version { margin: 20px auto 0; font-size: 15px; color: var(--muted); }
+.hero-version b { color: #fff; font-weight: 600; }
+.hero-version a { color: #a9c8ff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.hero-version a:hover { color: #fff; }
+.version-head { scroll-margin-top: 110px; }
