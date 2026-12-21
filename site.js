@@ -140,13 +140,13 @@ $$('.portal').forEach(p => {
 const mini = $('#miniCode');
 if (mini) {
   const snippets = [
-    ['create a list of texts called crew', 'add "Mara" to crew', 'repeat for each sailor in crew', '    print "Welcome aboard, " plus sailor', 'end repeat'],
+    ['create a list of texts called crew', 'add «Mara» to crew', 'repeat for each sailor in crew', '    print «Welcome aboard,» plus a space plus sailor', 'end repeat'],
     ['define a function called double that takes a decimal called x returns a decimal', '    give back x times 2', 'end function', 'call double with x 21 and store result in answer', 'print answer'],
-    ['create an integer called lives with value 3', 'repeat while lives is greater than 0', '    print "Lives left: " plus lives', '    decrease lives by 1', 'end repeat'],
+    ['create an integer called lives with value 3', 'repeat while lives is greater than 0', '    print «Lives left» plus a space plus lives', '    decrease lives by 1', 'end repeat'],
   ];
   const paint = line => line
-    .replace(/("[^"]*")/g, '\u0001s$1\u0002')
-    .replace(/\b(create|called|with|value|add|to|repeat|for|each|in|print|plus|define|a|function|that|takes|returns|give|back|end|call|and|store|result|times|while|is|greater|than|decrease|by|integer)\b/g, '\u0001k$1\u0002')
+    .replace(/«([^»]*)»/g, '\u0001s$1\u0002')   // the words that are text (Althea 2 writes them without quote marks)
+    .replace(/\b(create|called|with|value|add|to|repeat|for|each|in|print|plus|define|a|function|that|takes|returns|give|back|end|call|and|store|result|times|while|is|greater|than|decrease|by|integer|space)\b/g, '\u0001k$1\u0002')
     .replace(/\b(list of texts|decimal|text)\b/g, '\u0001t$1\u0002')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/\u0001(\w)/g, '<span class="$1">').replace(/\u0002/g, '</span>');
@@ -210,14 +210,14 @@ function countUp(b) {
 
 /* ---------- the code window types an Althea program, then runs it ---------- */
 const program = [
-  [['c', '// a crew, welcomed one by one']],
+  [['c', 'note a crew, welcomed one by one']],
   [['k', 'create a '], ['t', 'list of texts'], ['k', ' called '], ['n', 'crew']],
-  [['k', 'add '], ['s', '"Mara"'], ['k', ' to '], ['p', 'crew']],
-  [['k', 'add '], ['s', '"Tom"'], ['k', ' to '], ['p', 'crew']],
-  [['k', 'add '], ['s', '"Nell"'], ['k', ' to '], ['p', 'crew']],
+  [['k', 'add '], ['s', 'Mara'], ['k', ' to '], ['p', 'crew']],
+  [['k', 'add '], ['s', 'Tom'], ['k', ' to '], ['p', 'crew']],
+  [['k', 'add '], ['s', 'Nell'], ['k', ' to '], ['p', 'crew']],
   [],
   [['k', 'define a function called '], ['n', 'welcome'], ['k', ' that takes a '], ['t', 'text'], ['k', ' called '], ['n', 'who']],
-  [['p', '    '], ['k', 'print '], ['s', '"Welcome aboard, "'], ['k', ' plus '], ['p', 'who']],
+  [['p', '    '], ['k', 'print '], ['s', 'Welcome aboard,'], ['k', ' plus a space plus '], ['p', 'who']],
   [['k', 'end function']],
   [],
   [['k', 'repeat for each '], ['p', 'sailor'], ['k', ' in '], ['p', 'crew']],
